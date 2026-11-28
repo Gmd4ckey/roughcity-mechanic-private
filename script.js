@@ -145,7 +145,7 @@ const categoryOrder = {
 
     "カラー": 130,
 
-    "フィルムキット": 140,
+    "ウィンドウティントキット": 140,
 
     "リバリー": 150,
 
@@ -283,7 +283,7 @@ const nameOrder = {
 
     // カラー
 
-    "ダッシュボード": 370,
+    "ダッシュボード": 475,
 
     "メインカラー": 380,
 
@@ -826,11 +826,12 @@ if (
     // フィルムキット
 
     if (
+        name === "ウィンドウティントキット" ||
         name === "ウィンドウの色合い" ||
         name === "ガラススモーク"
     ) {
 
-        return "フィルムキット";
+        return "ウィンドウティントキット";
     }
 
 
@@ -909,6 +910,7 @@ if (
 // ==========================================
 
 function normalizeOrderName(name) {
+    if (name === "フィルムキット") return "ウィンドウティントキット";
     if (/^戻る\s*Wheels?$/i.test(name)) return "リアホイール";
     if (/^Wheels?$/i.test(name)) return "フロントホイール";
     return name;
@@ -971,7 +973,9 @@ function parseOrder(text) {
 // ==========================================
 
 function sortOrderItems(items) {
-    return [...items].sort((a, b) => (nameOrder[a.name] ?? 9999) - (nameOrder[b.name] ?? 9999));
+    return [...items].sort((a, b) =>
+        (categoryOrder[a.category] ?? 9999) - (categoryOrder[b.category] ?? 9999) ||
+        (nameOrder[a.name] ?? 9999) - (nameOrder[b.name] ?? 9999));
 }
 
 function renderSummary(items) {
