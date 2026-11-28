@@ -80,12 +80,14 @@
   $('copyBonus').disabled = invalid;
   if (invalid) {
    lastResult = null;
+   $('farmSummary').textContent = '';
    for (const id of ['totalHours','totalPaid','remaining']) $(id).textContent = '—';
    entries.forEach(row => row.querySelector('output').textContent = '—');
    save();
    return;
   }
   lastResult = BonusMath.calculate(amount, durations, override, farms);
+  $('farmSummary').textContent = `ファームボーナス合計：${yen(lastResult.farmTotal)} ／ 時間分の配分予算：${yen(lastResult.timeBudget)}`;
   if (!manual) rate.value = lastResult.totalMinutes ? String(lastResult.rate) : '';
   $('autoRate').disabled = !manual;
   $('rateNote').textContent = manual ? `手入力の時給を使用中（自動計算なら ${yen(lastResult.automaticRate)}／時間）。予算や時間を変えても手入力額を維持します。` : '自動計算中。必要に応じて上の時給を書き換えてください。';
@@ -140,7 +142,7 @@
  $('addBonusRow').onclick = () => addRow().querySelector('input').focus();
  $('copyBonus').onclick = async () => {
   if (!lastResult) return;
-  const lines = ['ボーナス計算', `総支給額（予算）：${yen(integer(budget))}`, `合計出勤時間：${time(lastResult.totalMinutes)}`, `1時間あたり：${yen(lastResult.rate)}`, ''];
+  const lines = ['ボーナス計算', `総支給額（予算）：${yen(integer(budget))}`, `ファームボーナス合計：${yen(lastResult.farmTotal)}`, `時間分の配分予算：${yen(lastResult.timeBudget)}`, `合計出勤時間：${time(lastResult.totalMinutes)}`, `1時間あたり：${yen(lastResult.rate)}`, ''];
   [...rows.children].forEach((row,i) => {
    const name = row.querySelector('.employee-name').value.trim() || `未入力 ${i+1}`;
    const minutes = integer(row.querySelector('.hours'))*60n + integer(row.querySelector('.minutes'));
