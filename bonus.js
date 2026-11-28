@@ -62,6 +62,12 @@
  }
  function update() {
   const entries = [...rows.children];
+  entries.forEach((row,i)=>{
+   const name=row.querySelector('.employee-name').value.trim()||('従業員'+(i+1));
+   const up=row.querySelector('.move-up'),down=row.querySelector('.move-down');
+   up.disabled=i===0;down.disabled=i===entries.length-1;
+   up.setAttribute('aria-label',name+'を上へ移動');down.setAttribute('aria-label',name+'を下へ移動');
+  });
   const amount = integer(budget), override = manual ? integer(rate) : null;
   const durations = entries.map(row => {
    const hours = integer(row.querySelector('.hours')), minutes = integer(row.querySelector('.minutes'));
@@ -95,9 +101,20 @@
  }
  function addRow() {
   const id = ++serial, row = document.createElement('div'); row.className = 'bonus-row';
-  row.innerHTML = `<label class="name-field">名前<input class="employee-name" aria-label="従業員${id}の名前" maxlength="80" autocomplete="off" placeholder="名前を入力"></label><label>時間<input class="hours" aria-label="従業員${id}の出勤時間" type="number" min="0" max="100000" step="1" inputmode="numeric" value="0"></label><label>分<input class="minutes" aria-label="従業員${id}の出勤分" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></label><label class="farm-field">ファームボーナス（円）<input class="farm" aria-label="従業員${id}のファームボーナス" type="number" min="0" max="999999999999" step="1" inputmode="numeric" value="0"></label><div class="payout"><span class="muted">支給額</span><output>¥0</output></div><button class="remove-row" type="button" aria-label="従業員${id}の行を削除">削除</button>`;
+  row.innerHTML = `<label class="name-field">名前<input class="employee-name" aria-label="従業員${id}の名前" maxlength="80" autocomplete="off" placeholder="名前を入力"></label><label>時間<input class="hours" aria-label="従業員${id}の出勤時間" type="number" min="0" max="100000" step="1" inputmode="numeric" value="0"></label><label>分<input class="minutes" aria-label="従業員${id}の出勤分" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></label><label class="farm-field">ファームボーナス（円）<input class="farm" aria-label="従業員${id}のファームボーナス" type="number" min="0" max="999999999999" step="1" inputmode="numeric" value="0"></label><div class="payout"><span class="muted">支給額</span><output>¥0</output></div><div class="bonus-row-actions"><button class="move-up" type="button">↑ 上へ</button><button class="move-down" type="button">↓ 下へ</button><button class="remove-row" type="button" aria-label="従業員${id}の行を削除">削除</button></div>`;
   row.addEventListener('input', () => { $('bonusStatus').textContent = ''; update(); });
-  row.querySelector('button').onclick = () => {
+  const move=(direction)=>{
+   const sibling=direction<0?row.previousElementSibling:row.nextElementSibling;
+   if(!sibling)return;
+   if(direction<0)rows.insertBefore(row,sibling);else rows.insertBefore(sibling,row);
+   update();
+   $('bonusStatus').textContent=(row.querySelector('.employee-name').value.trim()||'従業員')+'を'+(direction<0?'上':'下')+'へ移動しました。共有して保存で並び順を反映します。';
+   const button=row.querySelector(direction<0?'.move-up':'.move-down');
+   (button.disabled?row.querySelector(direction<0?'.move-down':'.move-up'):button).focus();
+  };
+  row.querySelector('.move-up').onclick=()=>move(-1);
+  row.querySelector('.move-down').onclick=()=>move(1);
+  row.querySelector('.remove-row').onclick = () => {
    const name = row.querySelector('.employee-name').value.trim();
    if ((name || integer(row.querySelector('.hours')) !== 0n || integer(row.querySelector('.minutes')) !== 0n || integer(row.querySelector('.farm')) !== 0n) && !confirm((name || 'この従業員') + 'の行を削除しますか？')) return;
    row.remove(); update();
