@@ -11,7 +11,7 @@
     <title>ラフシティメカニック</title>
 
     <link rel="stylesheet" href="style.css?v=20261116-cleanup">
-<link rel="stylesheet" href="mechanic-layout.css?v=20261128-performance-discount">
+<link rel="stylesheet" href="mechanic-layout.css?v=20261129-custom-rows">
 <link rel="stylesheet" href="theme-ui.css?v=20261105-2">
 </head>
 
@@ -381,47 +381,10 @@
 <div class="citizen-discount-panel"><label><input type="checkbox" id="exteriorCitizenDiscount"> 白市民割引（20％OFF）</label><p>通常の外装カスタム・カラー料金を20％割引します。白市民外装カスタム・白市民カラーは割引済みのため対象外です。</p></div>
 
 
-            <div class="custom-count-row">
-
-                <div>
-
-                    <strong>
-                        外装カスタム
-                    </strong>
-
-                    <p>
-                        1か所 ¥800,000
-                    </p>
-
-                </div>
-
-
-                <select id="exteriorCount"></select>
-
-            </div>
-
-
-            <div class="custom-count-row">
-
-                <div>
-
-                    <strong>
-                        カラー
-                    </strong>
-
-                    <p>
-                        1か所 ¥200,000
-                    </p>
-
-                </div>
-
-
-                <select id="colorCount"></select>
-
-            </div>
-
-        <div class="custom-count-row"><div><strong>白市民外装カスタム</strong><p>1か所 ¥640,000</p></div><select id="citizenExteriorCount" aria-label="白市民外装カスタムの箇所数"></select></div>
+            <div class="custom-count-row"><div><strong>カラー</strong><p>1か所 ¥200,000</p></div><select id="colorCount" aria-label="カラーの箇所数"></select></div>
 <div class="custom-count-row"><div><strong>白市民カラー</strong><p>1か所 ¥160,000</p></div><select id="citizenColorCount" aria-label="白市民カラーの箇所数"></select></div>
+<div class="custom-count-row"><div><strong>外装カスタム</strong><p>1か所 ¥800,000</p></div><select id="exteriorCount" aria-label="外装カスタムの箇所数"></select></div>
+<div class="custom-count-row"><div><strong>白市民外装カスタム</strong><p>1か所 ¥640,000</p></div><select id="citizenExteriorCount" aria-label="白市民外装カスタムの箇所数"></select></div>
 </section>
 <details class="mechanic-fold performance-section">
 
