@@ -163,6 +163,18 @@ const categoryOrder = {
     "その他": 9999
 };
 
+const categoryDisplayName = {
+    "ボンネット": "フード",
+    "シートカラー": "シート(座席装飾)",
+    "マフラー": "マフラー(エグゾースト)",
+    "内装カスタム": "内装コスメティック",
+    "外装カスタム": "外装コスメティック"
+};
+
+function displayCategoryName(category) {
+    return categoryDisplayName[category] || category;
+}
+
 
 // ==========================================
 // DETAIL LIST NAME表示順
@@ -1032,7 +1044,7 @@ function renderSummary(items) {
                 <tr>
 
                     <td>
-                        ${category}
+                        ${displayCategoryName(category)}
                     </td>
 
                     <td>
@@ -1304,7 +1316,7 @@ function renderDetails(items) {
                 <tr>
 
                     <td>
-                        ${item.category}
+                        ${displayCategoryName(item.category)}
                     </td>
 
                     <td>
@@ -2125,3 +2137,4 @@ if (
 
 orderInput.addEventListener("input", () => updateDuplicateNotice());
 restoreMechanicState();
+
