@@ -138,3 +138,28 @@ body.dark .duplicate-notice { background: #302719; color: #f2d598; }
 .citizen-discount-panel{padding:14px 16px;margin:0 0 18px;border:1px solid var(--border,#555);border-radius:10px;background:rgba(140,41,156,.1)}.citizen-discount-panel label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}.citizen-discount-panel input{width:20px;height:20px;accent-color:#8c299c}.citizen-discount-panel p{margin:6px 0 0;font-size:13px}
 
 .mechanic-page .custom-section > .citizen-discount-panel { grid-column: 1 / -1; }
+
+/* 手動のスマホ向け表示切り替え。通常表示のレイアウトは変更しない。 */
+.mechanic-page.mobile-layout header { flex-direction: column; align-items: stretch; }
+.mechanic-page.mobile-layout header h1 { width: 100%; font-size: 20px; }
+.mechanic-page.mobile-layout .header-buttons { width: 100%; display: grid; grid-template-columns: 1fr; }
+.mechanic-page.mobile-layout .page-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mechanic-page.mobile-layout .page-nav .nav-button { min-width: 0; padding: 9px 7px; font-size: 11px; }
+.mechanic-page.mobile-layout main { width: calc(100% - 20px); gap: 12px; }
+.mechanic-page.mobile-layout .service-layout,
+.mechanic-page.mobile-layout .order-results { grid-template-columns: 1fr; gap: 12px; }
+.mechanic-page.mobile-layout .custom-section { grid-template-columns: 1fr; gap: 10px; }
+.mechanic-page.mobile-layout .top-bar { top: 0; padding: 10px 12px; }
+.mechanic-page.mobile-layout .top-buttons { flex-wrap: wrap; }
+.mechanic-page.mobile-layout .top-buttons button { padding: 8px 10px; }
+.mechanic-page.mobile-layout .performance-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mechanic-page.mobile-layout .part-name { grid-column: 1 / -1; margin-bottom: 4px; }
+.mechanic-page.mobile-layout .extra-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mechanic-page.mobile-layout .repair-grid,
+.mechanic-page.mobile-layout .sales-grid { grid-template-columns: 1fr; }
+.mechanic-page.mobile-layout .repair-item { gap: 8px; padding: 10px 8px; }
+.mechanic-page.mobile-layout .repair-quantity,
+.mechanic-page.mobile-layout .sale-quantity { width: 64px; flex-basis: 64px; }
+.mechanic-page.mobile-layout .detail-table th,
+.mechanic-page.mobile-layout .detail-table td { white-space: normal; overflow-wrap: anywhere; }
+
