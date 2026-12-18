@@ -2,7 +2,7 @@ html:not(.site-authorized) body:not(.login-page){visibility:hidden}
 html:not(.site-authorized)::before{content:'ログインを確認しています…';position:fixed;inset:40% 0 auto;text-align:center;color:#ddd;font:16px sans-serif}
 html:has(.login-page)::before{display:none}
 .site-account{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:8px 20px;font:14px sans-serif;background:var(--card,#1b2028);color:var(--text,#fff)}
-.site-account a{color:inherit}.site-account button,.access-panel button{border:1px solid #596173;background:#30384b;color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer}
+.site-account a{color:inherit}.site-account button,.access-panel button{border:1px solid #596173;background:#30384b;color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer}.site-account .mobile-layout-toggle{white-space:nowrap}
 .login-page,.members-page{background:#101418;color:#edf0f7;font:15px/1.6 system-ui,sans-serif;margin:0}
 .access-panel{max-width:900px;margin:48px auto;padding:24px;background:#1c2430;border:1px solid #3a4658;border-radius:14px}
 .login-page .access-panel{max-width:480px}.access-panel h1{font-size:24px}.access-panel a{color:#c5c8ff}
@@ -15,3 +15,4 @@ html:has(.login-page)::before{display:none}
 .site-account .mechanic-command button{padding:8px 10px;white-space:nowrap}
 .command-copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:600px){.mechanic-page .site-account{flex-wrap:wrap}.mechanic-command{flex-basis:100%}}
+
