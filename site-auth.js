@@ -28,6 +28,10 @@
  async function logout(){
   await client.auth.signOut({scope:'local'});location.replace(loginUrl);
  }
+ function applyMobileMode(enabled,button){
+  document.body.classList.toggle('mobile-layout',enabled);
+  if(button){button.textContent=enabled?'🖥 通常表示':'📱 スマホ向け';button.setAttribute('aria-pressed',String(enabled));}
+ }
  function addNavigation(){
   const nav=document.createElement('div');nav.className='site-account';
   if(document.body.classList.contains('mechanic-page')){
@@ -47,6 +51,13 @@
   const role=document.createElement('span');role.textContent={owner:'オーナー',admin:'管理者',member:'メンバー'}[access.role];nav.append(role);
   if(['owner','admin'].includes(access.role)){const a=document.createElement('a');a.href='members.html';a.textContent='メンバー管理';nav.append(a);}
   if(canUseBonus()){const a=document.createElement('a');a.href='bonus.html';a.textContent='ボーナス計算';nav.append(a);}
+  if(document.body.classList.contains('mechanic-page')){
+   const mobile=document.createElement('button');mobile.type='button';mobile.className='mobile-layout-toggle';mobile.setAttribute('aria-label','スマホ向け表示に切り替え');
+   const saved=localStorage.getItem('roughcity-mobile-layout')==='1';
+   applyMobileMode(saved,mobile);
+   mobile.onclick=()=>{const enabled=!document.body.classList.contains('mobile-layout');localStorage.setItem('roughcity-mobile-layout',enabled?'1':'0');applyMobileMode(enabled,mobile);};
+   nav.append(mobile);
+  }
   const button=document.createElement('button');button.type='button';button.textContent='ログアウト';button.onclick=()=>logout().catch(()=>text('authMessage','ログアウトに失敗しました。'));nav.append(button);
   document.body.prepend(nav);
  }
@@ -93,3 +104,4 @@
  window.SiteAuth={ready:null,token,rpc,refresh,errorText,canUseBonus,get access(){return access;}};
  window.SiteAuth.ready=start();
 })();
+
