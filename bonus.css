@@ -3,4 +3,5 @@
 .bonus-row-actions{display:flex;flex-direction:column;gap:5px}.bonus-row-actions button{font-size:12px;padding:5px 9px;white-space:nowrap}@media(max-width:800px){.bonus-row-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center}}
 .payout{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copy-payout{font-size:12px;padding:6px 9px}.drag-handle{display:inline-block;margin-right:5px;color:#c2c9d4;font-size:16px;cursor:grab;user-select:none;touch-action:none}.bonus-row.dragging{opacity:.45}
 .bonus-row-actions .move-up,.bonus-row-actions .move-down{display:none}
+.order-field{display:flex;align-items:center;gap:5px;color:#aeb9cc;font-size:11px;white-space:nowrap}.order-slider{display:block;width:96px;margin:0;padding:0;accent-color:#c261d0;cursor:ew-resize}.drag-handle{padding:3px 7px;margin:-3px 0 -3px -7px;border-radius:5px}.drag-handle:hover,.drag-handle:focus-visible{background:#393047;color:#fff}
 
