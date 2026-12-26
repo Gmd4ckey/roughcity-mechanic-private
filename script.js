@@ -14,6 +14,9 @@ const totalPrice =
 const otherAmount =
     document.getElementById("otherAmount");
 
+const otherAmountPreview =
+    document.getElementById("otherAmountPreview");
+
 const totalCitizenDiscount =
     document.getElementById("totalCitizenDiscount");
 
@@ -404,9 +407,6 @@ function getBillingLines() {
         Math.max(0, Number(input.value) || 0), Number(input.dataset.price), '販売', 'sale'));
     const other = Math.max(0, Number(otherAmount.value) || 0);
     if (other > 0) lines.push({name:'その他の金額', quantity:1, price:other, group:'その他', key:'otherAmount', subtotal:other});
-    if (totalCitizenDiscount.checked && other > 0) {
-        lines.push({name:'白市民割引（その他の金額20％）', quantity:1, price:-Math.round(other / 5), group:'割引', key:'totalCitizenDiscount', subtotal:-Math.round(other / 5)});
-    }
     return lines;
 }
 
@@ -479,6 +479,10 @@ function calculateTotal() {
     const lines = getBillingLines();
     const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
     totalPrice.textContent = yen(total);
+    const other = Math.max(0, Number(otherAmount.value) || 0);
+    otherAmountPreview.textContent = totalCitizenDiscount.checked && other > 0
+        ? `割引後表示 ${yen(Math.round(other * 0.8))}`
+        : '';
     renderBillingBreakdown(lines, total);
     updateDuplicateNotice(lines);
 }
