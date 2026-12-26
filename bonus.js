@@ -115,7 +115,7 @@
   });
   const handle = row.querySelector('.drag-handle');
   handle.draggable = true;
-  handle.addEventListener('dragstart', event => { row.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; });
+  handle.addEventListener('dragstart', event => { row.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', 'bonus-row'); });
   handle.addEventListener('dragend', () => { row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; });
   const moveByY = clientY => {
    if (pointerRow !== row) return;
