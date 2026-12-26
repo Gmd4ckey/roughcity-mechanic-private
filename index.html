@@ -4,14 +4,14 @@
 <head>
 <link rel="stylesheet" href="site-auth.css?v=20261118-command">
 <script src="colors-config.js"></script>
-<script src="site-auth.js?v=20261127-bonus-access"></script>
+<script src="site-auth.js?v=20261215-mobile-toggle"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>ラフシティメカニック</title>
 
     <link rel="stylesheet" href="style.css?v=20261116-cleanup">
-<link rel="stylesheet" href="mechanic-layout.css?v=20261129-custom-rows">
+<link rel="stylesheet" href="mechanic-layout.css?v=20261215-mobile-toggle">
 <link rel="stylesheet" href="theme-ui.css?v=20261105-2">
 </head>
 
@@ -65,6 +65,15 @@
             <strong id="totalPrice">
                 ¥0
             </strong>
+
+            <div class="total-adjustments" aria-label="追加の請求設定">
+                <label class="other-amount-field">その他の金額
+                    <input id="otherAmount" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="その他の金額">
+                </label>
+                <label class="total-discount-field">
+                    <input type="checkbox" id="totalCitizenDiscount"> 白市民割引（20％OFF）
+                </label>
+            </div>
 
         </div>
 
@@ -620,7 +629,7 @@
 <div id="breakdownContent"></div>
 <div class="breakdown-total"><span>請求合計額</span><strong id="breakdownTotal">¥0</strong></div>
 </div>
-<script src="script.js?v=20261129-custom-simplified"></script>
+<script src="script.js?v=20261215-billing-order"></script>
 
 <script src="theme-ui.js?v=20261023-1"></script>
 <div id="fullCustomInfo" popover aria-labelledby="fullCustomInfoTitle">
