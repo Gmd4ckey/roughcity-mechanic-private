@@ -404,9 +404,8 @@ function getBillingLines() {
         Math.max(0, Number(input.value) || 0), Number(input.dataset.price), '販売', 'sale'));
     const other = Math.max(0, Number(otherAmount.value) || 0);
     if (other > 0) lines.push({name:'その他の金額', quantity:1, price:other, group:'その他', key:'otherAmount', subtotal:other});
-    const subtotal = lines.reduce((sum, line) => sum + line.subtotal, 0);
-    if (totalCitizenDiscount.checked && subtotal > 0) {
-        lines.push({name:'白市民割引（合計20％）', quantity:1, price:-Math.round(subtotal / 5), group:'割引', key:'totalCitizenDiscount', subtotal:-Math.round(subtotal / 5)});
+    if (totalCitizenDiscount.checked && other > 0) {
+        lines.push({name:'白市民割引（その他の金額20％）', quantity:1, price:-Math.round(other / 5), group:'割引', key:'totalCitizenDiscount', subtotal:-Math.round(other / 5)});
     }
     return lines;
 }
