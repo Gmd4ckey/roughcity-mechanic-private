@@ -117,16 +117,21 @@
   handle.draggable = true;
   handle.addEventListener('dragstart', event => { row.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; });
   handle.addEventListener('dragend', () => { row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; });
-  handle.addEventListener('pointerdown', event => { event.preventDefault(); pointerRow = row; row.classList.add('dragging'); handle.setPointerCapture?.(event.pointerId); });
-  handle.addEventListener('pointermove', event => {
+  const moveByY = clientY => {
    if (pointerRow !== row) return;
    const siblings = [...rows.children].filter(item => item !== row);
-   const target = siblings.find(item => event.clientY < item.getBoundingClientRect().top + item.offsetHeight / 2);
+   const target = siblings.find(item => clientY < item.getBoundingClientRect().top + item.offsetHeight / 2);
    if (target) rows.insertBefore(row, target); else rows.append(row);
-  });
+  };
+  handle.addEventListener('pointerdown', event => { event.preventDefault(); pointerRow = row; row.classList.add('dragging'); handle.setPointerCapture?.(event.pointerId); });
+  handle.addEventListener('pointermove', event => moveByY(event.clientY));
+  handle.addEventListener('touchstart', event => { event.preventDefault(); pointerRow = row; row.classList.add('dragging'); }, {passive:false});
+  handle.addEventListener('touchmove', event => { if (pointerRow === row) { event.preventDefault(); moveByY(event.touches[0].clientY); } }, {passive:false});
   const finishPointerDrag = () => { if (pointerRow !== row) return; pointerRow = null; row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; };
   handle.addEventListener('pointerup', finishPointerDrag);
   handle.addEventListener('pointercancel', finishPointerDrag);
+  handle.addEventListener('touchend', finishPointerDrag);
+  handle.addEventListener('touchcancel', finishPointerDrag);
   row.querySelector('.copy-payout').onclick = async () => {
    const value = row.querySelector('output').textContent;
    try { await navigator.clipboard.writeText(value); $('bonusStatus').textContent = '支給額をコピーしました。'; }
