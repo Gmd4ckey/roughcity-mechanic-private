@@ -128,6 +128,14 @@
   handle.addEventListener('touchstart', event => { event.preventDefault(); pointerRow = row; row.classList.add('dragging'); }, {passive:false});
   handle.addEventListener('touchmove', event => { if (pointerRow === row) { event.preventDefault(); moveByY(event.touches[0].clientY); } }, {passive:false});
   const finishPointerDrag = () => { if (pointerRow !== row) return; pointerRow = null; row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; };
+  handle.addEventListener('mousedown', event => {
+   if (event.button !== 0) return;
+   event.preventDefault(); pointerRow = row; row.classList.add('dragging');
+   const move = moveEvent => moveByY(moveEvent.clientY);
+   const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); finishPointerDrag(); };
+   document.addEventListener('mousemove', move);
+   document.addEventListener('mouseup', up);
+  });
   handle.addEventListener('pointerup', finishPointerDrag);
   handle.addEventListener('pointercancel', finishPointerDrag);
   handle.addEventListener('touchend', finishPointerDrag);
