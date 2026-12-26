@@ -66,15 +66,6 @@
                 ¥0
             </strong>
 
-            <div class="total-adjustments" aria-label="追加の請求設定">
-                <label class="other-amount-field">その他の金額
-                    <input id="otherAmount" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="その他の金額">
-                </label>
-                <label class="total-discount-field">
-                    <input type="checkbox" id="totalCitizenDiscount"> 白市民割引（20％OFF）
-                </label>
-            </div>
-
         </div>
 
 
@@ -96,6 +87,16 @@
     リセット
 </button>
 
+        </div>
+
+        <div class="total-adjustments" aria-label="追加の請求設定">
+            <label class="other-amount-field">その他の金額
+                <input id="otherAmount" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="その他の金額">
+                <span id="otherAmountPreview" class="other-amount-preview" aria-live="polite"></span>
+            </label>
+            <label class="total-discount-field">
+                <input type="checkbox" id="totalCitizenDiscount"> 白市民割引
+            </label>
         </div>
 
     </section>
