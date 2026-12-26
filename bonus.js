@@ -6,7 +6,7 @@
  const app = $('bonusApp'), budget = $('bonusBudget'), rate = $('bonusRate'), rows = $('bonusRows');
  const yen = value => '¥' + value.toLocaleString('ja-JP');
  const time = value => `${value / 60n}時間${value % 60n}分`;
- let manual = false, serial = 0, lastResult = null;
+ let manual = false, serial = 0, lastResult = null, pointerRow = null;
  const storageKey = SiteAuth.access.discord_id ? 'mechanic-bonus-v1:' + SiteAuth.access.discord_id : null;
  let restoring = true, dirty = false, saving = false, sharedVersion = null;
  const snapshot = () => ({version:1,budget:budget.value,rate:rate.value,manual,
@@ -103,8 +103,34 @@
  }
  function addRow() {
   const id = ++serial, row = document.createElement('div'); row.className = 'bonus-row';
-  row.innerHTML = `<label class="name-field">名前<input class="employee-name" aria-label="従業員${id}の名前" maxlength="80" autocomplete="off" placeholder="名前を入力"></label><label>時間<input class="hours" aria-label="従業員${id}の出勤時間" type="number" min="0" max="100000" step="1" inputmode="numeric" value="0"></label><label>分<input class="minutes" aria-label="従業員${id}の出勤分" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></label><label class="farm-field">ファームボーナス（円）<input class="farm" aria-label="従業員${id}のファームボーナス" type="number" min="0" max="999999999999" step="1" inputmode="numeric" value="0"></label><div class="payout"><span class="muted">支給額</span><output>¥0</output></div><div class="bonus-row-actions"><button class="move-up" type="button">↑ 上へ</button><button class="move-down" type="button">↓ 下へ</button><button class="remove-row" type="button" aria-label="従業員${id}の行を削除">削除</button></div>`;
+  row.draggable = true;
+  row.innerHTML = `<label class="name-field"><span class="drag-handle" aria-hidden="true">☰</span>名前<input class="employee-name" aria-label="従業員${id}の名前" maxlength="80" autocomplete="off" placeholder="名前を入力"></label><label>時間<input class="hours" aria-label="従業員${id}の出勤時間" type="number" min="0" max="100000" step="1" inputmode="numeric" value="0"></label><label>分<input class="minutes" aria-label="従業員${id}の出勤分" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></label><label class="farm-field">ファームボーナス（円）<input class="farm" aria-label="従業員${id}のファームボーナス" type="number" min="0" max="999999999999" step="1" inputmode="numeric" value="0"></label><div class="payout"><span class="muted">支給額</span><output>¥0</output><button class="copy-payout" type="button">コピー</button></div><div class="bonus-row-actions"><button class="move-up" type="button">↑ 上へ</button><button class="move-down" type="button">↓ 下へ</button><button class="remove-row" type="button" aria-label="従業員${id}の行を削除">削除</button></div>`;
   row.addEventListener('input', () => { $('bonusStatus').textContent = ''; update(); });
+  row.addEventListener('dragstart', event => { row.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; });
+  row.addEventListener('dragover', event => {
+   event.preventDefault();
+   const dragging = rows.querySelector('.bonus-row.dragging');
+   if (!dragging || dragging === row) return;
+   const before = event.clientY < row.getBoundingClientRect().top + row.offsetHeight / 2;
+   rows.insertBefore(dragging, before ? row : row.nextElementSibling);
+  });
+  row.addEventListener('dragend', () => { row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; });
+  const handle = row.querySelector('.drag-handle');
+  handle.addEventListener('pointerdown', event => { event.preventDefault(); pointerRow = row; row.classList.add('dragging'); handle.setPointerCapture?.(event.pointerId); });
+  handle.addEventListener('pointermove', event => {
+   if (pointerRow !== row) return;
+   const siblings = [...rows.children].filter(item => item !== row);
+   const target = siblings.find(item => event.clientY < item.getBoundingClientRect().top + item.offsetHeight / 2);
+   if (target) rows.insertBefore(row, target); else rows.append(row);
+  });
+  const finishPointerDrag = () => { if (pointerRow !== row) return; pointerRow = null; row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; };
+  handle.addEventListener('pointerup', finishPointerDrag);
+  handle.addEventListener('pointercancel', finishPointerDrag);
+  row.querySelector('.copy-payout').onclick = async () => {
+   const value = row.querySelector('output').textContent;
+   try { await navigator.clipboard.writeText(value); $('bonusStatus').textContent = '支給額をコピーしました。'; }
+   catch { $('bonusStatus').textContent = 'コピーできませんでした。支給額を選択してコピーしてください。'; }
+  };
   const move=(direction)=>{
    const sibling=direction<0?row.previousElementSibling:row.nextElementSibling;
    if(!sibling)return;
