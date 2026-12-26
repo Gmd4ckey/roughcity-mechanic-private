@@ -11,6 +11,12 @@
 const totalPrice =
     document.getElementById("totalPrice");
 
+const otherAmount =
+    document.getElementById("otherAmount");
+
+const totalCitizenDiscount =
+    document.getElementById("totalCitizenDiscount");
+
 const copyButton =
     document.getElementById("copyButton");
 
@@ -53,6 +59,8 @@ exteriorCitizenDiscount.addEventListener('change',()=>{calculateTotal();saveMech
 
 const performanceCitizenDiscount = document.getElementById('performanceCitizenDiscount');
 performanceCitizenDiscount.addEventListener('change',()=>{calculateTotal();saveMechanicState();});
+otherAmount.addEventListener('input',()=>{if(Number(otherAmount.value)<0) otherAmount.value='0'; calculateTotal(); saveMechanicState();});
+totalCitizenDiscount.addEventListener('change',()=>{calculateTotal();saveMechanicState();});
 const performanceItemKey = item => (item.name || 'extra') + ':' + item.closest('label').querySelector('.option-name').textContent.trim();
 const priceItems =
     document.querySelectorAll(".price-item");
@@ -123,9 +131,9 @@ const categoryOrder = {
 
     "ボンネット": 30,
 
-    "屋根": 40,
+    "ルーフ": 40,
 
-    "排気口": 50,
+    "マフラー": 50,
 
     "スポイラー": 60,
 
@@ -184,24 +192,24 @@ const nameOrder = {
 
     // バンパー
 
-    "リアバンパー": 10,
+    "グリル": 10,
 
     "フロントバンパー": 20,
 
-    "グリル": 30,
+    "リアバンパー": 30,
 
 
     // スカート
 
-    "左フェンダー": 40,
+    "スカート": 40,
 
     "右フェンダー": 50,
 
-    "右フェンダー（バニティホルダー）": 60,
+    "左フェンダー": 60,
 
-    "サイドスカート": 70,
+    "右フェンダー（バニティホルダー）": 70,
 
-    "スカート": 80,
+    "サイドスカート": 80,
 
 
     // ボンネット
@@ -394,6 +402,12 @@ function getBillingLines() {
     saleQuantities.forEach(input => add(
         input.closest('.sales-item').querySelector('strong').textContent.trim(),
         Math.max(0, Number(input.value) || 0), Number(input.dataset.price), '販売', 'sale'));
+    const other = Math.max(0, Number(otherAmount.value) || 0);
+    if (other > 0) lines.push({name:'その他の金額', quantity:1, price:other, group:'その他', key:'otherAmount', subtotal:other});
+    const subtotal = lines.reduce((sum, line) => sum + line.subtotal, 0);
+    if (totalCitizenDiscount.checked && subtotal > 0) {
+        lines.push({name:'白市民割引（合計20％）', quantity:1, price:-Math.round(subtotal / 5), group:'割引', key:'totalCitizenDiscount', subtotal:-Math.round(subtotal / 5)});
+    }
     return lines;
 }
 
@@ -504,6 +518,8 @@ repairQuantities.forEach((input) => {
 function saveMechanicState() {
 
     const state = {
+        otherAmount: otherAmount.value,
+        totalCitizenDiscount: totalCitizenDiscount.checked,
         performanceCitizenDiscount: performanceCitizenDiscount.checked,
         exteriorCitizenDiscount: exteriorCitizenDiscount.checked,
 
@@ -1437,6 +1453,8 @@ function restoreMechanicState() {
         }
 
 
+        otherAmount.value = state.otherAmount ?? "0";
+        totalCitizenDiscount.checked = state.totalCitizenDiscount === true;
         performanceCitizenDiscount.checked = state.performanceCitizenDiscount === true;
         exteriorCitizenDiscount.checked = state.exteriorCitizenDiscount === true;
         const savedPerformance = Array.isArray(state.priceItems) ? state.priceItems.slice() : [];
@@ -2010,6 +2028,8 @@ resetButton.addEventListener(
 
         performanceCitizenDiscount.checked = false;
         exteriorCitizenDiscount.checked = false;
+        totalCitizenDiscount.checked = false;
+        otherAmount.value = "0";
         // 外装 / カラー
 
         exteriorCount.value =
