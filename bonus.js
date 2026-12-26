@@ -110,7 +110,11 @@
   const id = ++serial, row = document.createElement('div'); row.className = 'bonus-row';
   row.draggable = false;
   row.innerHTML = `<label class="name-field"><span class="drag-handle" aria-label="従業員${id}をドラッグして並び替え" role="button" tabindex="0">☰</span>名前<input class="employee-name" aria-label="従業員${id}の名前" maxlength="80" autocomplete="off" placeholder="名前を入力"></label><label>時間<input class="hours" aria-label="従業員${id}の出勤時間" type="number" min="0" max="100000" step="1" inputmode="numeric" value="0"></label><label>分<input class="minutes" aria-label="従業員${id}の出勤分" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></label><label class="farm-field">ファームボーナス（円）<input class="farm" aria-label="従業員${id}のファームボーナス" type="number" min="0" max="999999999999" step="1" inputmode="numeric" value="0"></label><div class="payout"><span class="muted">支給額</span><output>¥0</output><button class="copy-payout" type="button">コピー</button></div><div class="bonus-row-actions"><label class="order-field">順番<select class="order-select" aria-label="従業員${id}の順番"><option value="1">1番目</option></select></label><button class="move-up" type="button">↑ 上へ</button><button class="move-down" type="button">↓ 下へ</button><button class="remove-row" type="button" aria-label="従業員${id}の行を削除">削除</button></div>`;
-  row.addEventListener('input', () => { $('bonusStatus').textContent = ''; update(); });
+  row.addEventListener('input', event => {
+   if (event.target === row.querySelector('.order-select')) return;
+   $('bonusStatus').textContent = '';
+   update();
+  });
   row.addEventListener('dragover', event => {
    event.preventDefault();
    const dragging = rows.querySelector('.bonus-row.dragging');
@@ -120,7 +124,7 @@
   });
   const handle = row.querySelector('.drag-handle');
   const order = row.querySelector('.order-select');
-  order.addEventListener('change', () => {
+  const reorderFromSelect = () => {
    const targetIndex = Math.max(0, Math.min(rows.children.length - 1, Number(order.value) - 1));
    const currentIndex = [...rows.children].indexOf(row);
    if (currentIndex === targetIndex) return update();
@@ -130,7 +134,9 @@
    update();
    save();
    $('bonusStatus').textContent = (row.querySelector('.employee-name').value.trim() || '従業員') + 'の順番を変更しました。共有して保存で反映します。';
-  });
+  };
+  order.addEventListener('input', reorderFromSelect);
+  order.addEventListener('change', reorderFromSelect);
   handle.draggable = true;
   handle.addEventListener('dragstart', event => { row.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', 'bonus-row'); });
   handle.addEventListener('dragend', () => { row.classList.remove('dragging'); update(); save(); $('bonusStatus').textContent = 'ドラッグで並び順を変更しました。共有して保存で反映します。'; });
