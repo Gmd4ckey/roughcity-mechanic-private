@@ -164,7 +164,7 @@
   handle.addEventListener('touchend', finishPointerDrag);
   handle.addEventListener('touchcancel', finishPointerDrag);
   row.querySelector('.copy-payout').onclick = async () => {
-   const value = row.querySelector('output').textContent;
+   const value = row.querySelector('output').textContent.replace(/^[¥￥]\s*/, '');
    try { await navigator.clipboard.writeText(value); $('bonusStatus').textContent = '支給額をコピーしました。'; }
    catch { $('bonusStatus').textContent = 'コピーできませんでした。支給額を選択してコピーしてください。'; }
   };
