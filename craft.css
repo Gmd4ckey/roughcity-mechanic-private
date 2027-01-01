@@ -20,3 +20,5 @@
  .craft-page th:last-child{width:19%}
  .craft-quantity button,.craft-quantity input{font-size:12px;padding:6px 0}
 }
+.craft-page tr.craft-category-heading th{position:static!important;width:auto!important;text-align:left!important;background:var(--input-bg);color:var(--text);font-size:15px;font-weight:700;padding:10px 8px;border-top:2px solid var(--border)}
+
